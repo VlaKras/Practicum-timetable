@@ -23,4 +23,25 @@ public class Coach {
     public String getMiddleName() {
         return middleName;
     }
+
+    @Override
+    public String toString() {
+        return  surname + " " + name + " " + middleName;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = surname.hashCode();
+        result = result + name.hashCode();
+        result = result + middleName.hashCode();
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Coach coach = (Coach) o;
+        return surname.equals(coach.surname) && name.equals(coach.name) && middleName.equals(coach.middleName);
+    }
 }
