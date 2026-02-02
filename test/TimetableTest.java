@@ -1,8 +1,10 @@
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 public class TimetableTest {
     @Test
+    @DisplayName("Возвращение тренировки за день по расписанию")
     public void testGetTrainingSessionsForDaySingleSession() {
         Timetable timetable = new Timetable();
 
@@ -20,6 +22,7 @@ public class TimetableTest {
     }
 
     @Test
+    @DisplayName("Возвращение нескольких тренировок за день по расписанию")
     public void testGetTrainingSessionsForDayMultipleSessions() {
         Timetable timetable = new Timetable();
 
@@ -55,6 +58,7 @@ public class TimetableTest {
     }
 
     @Test
+    @DisplayName("Возвращение занятия из расписания по дню недели и времени")
     public void testGetTrainingSessionsForDayAndTime() {
         Timetable timetable = new Timetable();
 
@@ -74,6 +78,7 @@ public class TimetableTest {
     }
 
     @Test
+    @DisplayName("Возвращение расписание тренера")
     public void testGetCountByCoach(){
         Timetable timetable = new Timetable();
 
@@ -98,6 +103,7 @@ public class TimetableTest {
     }
 
     @Test
+    @DisplayName("Возвращение расписания нескольких тренеров")
     public void testGetCountByCoaches() {
         Timetable timetable = new Timetable();
 
@@ -126,6 +132,7 @@ public class TimetableTest {
     }
 
     @Test
+    @DisplayName("Возвращение списка тренеров и записанных тренировок, сортированный по убыванию")
     public void testGetCountByCoachesCounter() {
         Timetable timetable = new Timetable();
 

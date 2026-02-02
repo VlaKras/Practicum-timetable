@@ -2,6 +2,7 @@ import java.util.*;
 
 public class Timetable {
     private Map<DayOfWeek, TreeMap<TimeOfDay, ArrayList<TrainingSession>>> timetable = new HashMap<>();
+    private HashMap<Coach, Integer> coachesCounter = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
         //сохраняем занятие в расписании
@@ -9,9 +10,7 @@ public class Timetable {
         ArrayList<TrainingSession> trainingSessionList = new ArrayList<>();
         //Проверяем расписание. Если оно пустое, добавляем первое занятие в расписание
         if (timetable.isEmpty()) {
-            trainingSessionList.add(trainingSession);
-            trainingSessionMap.put(trainingSession.getTimeOfDay(), trainingSessionList);
-            timetable.put(trainingSession.getDayOfWeek(), trainingSessionMap);
+            addTraningSessionToTimatable(trainingSession,trainingSessionList, trainingSessionMap, timetable);
             //Если в расписании уже есть какие-то занятия, проверяем есть ли занятия в этот день
         } else if (timetable.containsKey(trainingSession.getDayOfWeek())) {
             // В расписании уже есть занятия в этот день, получаем расписание за день
@@ -20,20 +19,14 @@ public class Timetable {
             if (trainingSessionMap.containsKey(trainingSession.getTimeOfDay())) {
                 // Добавляем в расписание еще одно занятие в это время.
                 trainingSessionList = trainingSessionMap.get(trainingSession.getTimeOfDay());
-                trainingSessionList.add(trainingSession);
-                trainingSessionMap.put(trainingSession.getTimeOfDay(), trainingSessionList);
-                timetable.put(trainingSession.getDayOfWeek(), trainingSessionMap);
+                addTraningSessionToTimatable(trainingSession,trainingSessionList, trainingSessionMap, timetable);
             } else {
                 //Других занятий в конкретное время нет
-                trainingSessionList.add(trainingSession);
-                trainingSessionMap.put(trainingSession.getTimeOfDay(),trainingSessionList);
-                timetable.put(trainingSession.getDayOfWeek(), trainingSessionMap);
+                addTraningSessionToTimatable(trainingSession, trainingSessionList, trainingSessionMap, timetable);
             }
         } else {
             // В расписании есть занятия, но в другие дни. Вносим новое занятие в расписание
-            trainingSessionList.add(trainingSession);
-            trainingSessionMap.put(trainingSession.getTimeOfDay(),trainingSessionList);
-            timetable.put(trainingSession.getDayOfWeek(),trainingSessionMap);
+            addTraningSessionToTimatable(trainingSession,trainingSessionList, trainingSessionMap, timetable);
         }
     }
 
@@ -48,28 +41,22 @@ public class Timetable {
     }
 
     public ArrayList<CounterOfTrainings> getCountByCoaches() {
-        CounterOfTrainings counter;
-        ArrayList<CounterOfTrainings> couchList = new ArrayList<>();
-        int count = 1;
-        for (Map.Entry<DayOfWeek, TreeMap<TimeOfDay, ArrayList<TrainingSession>>> entry : timetable.entrySet()){
-            for (Map.Entry<TimeOfDay, ArrayList<TrainingSession>> session : entry.getValue().entrySet()) {
-                for (TrainingSession trainingSession : session.getValue()) {
-                    counter = new CounterOfTrainings(trainingSession.getCoach(), count);
-                    if (couchList.isEmpty()) {
-                        couchList.add(counter);
-                    } else if (couchList.contains(counter)) {
-                        count = couchList.get(couchList.indexOf(counter)).getTraningCount();
-                        int index = couchList.indexOf(counter);
-                        counter.setTraningCount(count + 1);
-                        couchList.set(index, counter);
-                    } else {
-                        counter.setTraningCount(1);
-                        couchList.add(counter);
-                    }
-                }
-            }
+        ArrayList<CounterOfTrainings> counterOfTrainingsList = new ArrayList<>();
+        for (Coach coach: coachesCounter.keySet()) {
+            CounterOfTrainings counterOfTrainings = new CounterOfTrainings(coach, coachesCounter.get(coach));
+            counterOfTrainingsList.add(counterOfTrainings);
         }
-        Collections.sort(couchList);
-        return couchList;
+        Collections.sort(counterOfTrainingsList);
+        return counterOfTrainingsList;
+    }
+    //Создал отдельный метод под повторяющиеся инструкции
+    public void addTraningSessionToTimatable(TrainingSession trainingSession, ArrayList<TrainingSession> list,
+                                             TreeMap<TimeOfDay, ArrayList<TrainingSession>> map,
+                                             Map<DayOfWeek, TreeMap<TimeOfDay, ArrayList<TrainingSession>>> hashMap) {
+        list.add(trainingSession);
+        map.put(trainingSession.getTimeOfDay(), list);
+        hashMap.put(trainingSession.getDayOfWeek(), map);
+        Coach currentCoach = trainingSession.getCoach();
+        coachesCounter.put(currentCoach, coachesCounter.getOrDefault(currentCoach, 0) + 1);
     }
 }
