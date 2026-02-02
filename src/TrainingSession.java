@@ -30,4 +30,10 @@ public class TrainingSession {
     public TimeOfDay getTimeOfDay() {
         return timeOfDay;
     }
+
+    @Override
+    public String toString() {
+        return DayOfWeek.values() + " " + timeOfDay.getHours() + ":" + timeOfDay.getMinutes() + " "
+                + getGroup().getTitle() + " " + getCoach().getSurname() + " " + getCoach().getName();
+    }
 }
